@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pipeline Lab · CI/CD Playground</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="wrap"><b class="brand"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#6546ed"/><path d="M10 10v14m0-6q14 0 14-8" fill="none" stroke="white" stroke-width="2.4"/><g fill="white"><circle cx="10" cy="10" r="3"/><circle cx="10" cy="24" r="3"/><circle cx="24" cy="10" r="3"/></g></svg>Pipeline Lab</b><nav><button class="active" onclick="window.scrollTo(0,0)">Actions</button><button onclick="historyView()">Run history</button><button onclick="guide()">Field guide</button></nav><span class="sim">● &nbsp;Simulated runner</span></div></header>
-<main class="wrap">
+<body><header><div class="wrap"><b class="brand"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#6546ed"/><path d="M10 10v14m0-6q14 0 14-8" fill="none" stroke="white" stroke-width="2.4"/><g fill="white"><circle cx="10" cy="10" r="3"/><circle cx="10" cy="24" r="3"/><circle cx="24" cy="10" r="3"/></g></svg>Pipeline Lab</b><nav><button id="simMode" class="active" onclick="location.hash='simulation'">Simulator</button><button id="realMode" onclick="location.hash='real'">Real builds</button><button class="simOnly" onclick="historyView()">Run history</button><button class="simOnly" onclick="guide()">Field guide</button></nav><span class="sim">● &nbsp;Simulated runner</span></div></header>
+<main class="wrap" id="simulation">
 <div class="repo"><span>▣ &nbsp; playground &nbsp; /</span> <select id="project" aria-label="Switch repository"></select><span class="branch">⑂ &nbsp;main</span><button onclick="deploy()">Environments ↗</button></div>
 <div class="bar"><select id="mission" aria-label="Choose exercise"><option>01　Complete the workflow</option><option>02　Debug a failing build</option><option>03　Start from scratch</option></select><button onclick="brief()">View issue ↗</button><span id="progress"></span></div>
 <div class="task" id="task"></div>
@@ -14,8 +14,9 @@
 </div>
 <section class="panel release"><div class="row"><b>Release channels</b><button onclick="deploy()">Manage release →</button></div><div id="channels"></div></section>
 <footer>Local sandbox · Commits, shell commands, test results and deployments are simulated. Keep real secrets out of practice files.</footer>
-</main><dialog><div class="row"><b id="title"></b><button onclick="modal.close()" aria-label="Close">✕</button></div><div id="body"></div></dialog>
-<script src="js-yaml.min.js"></script><script src="runner.js"></script><script src="lab.js"></script></body></html>
+</main><main class="wrap" id="real" hidden></main><dialog><div class="row"><b id="title"></b><button onclick="modal.close()" aria-label="Close">✕</button></div><div id="body"></div></dialog>
+<script src="js-yaml.min.js"></script><script src="runner.js"></script><script src="lab.js"></script><script src="workflows.js"></script><script src="real.js"></script></body></html>
+
 
 
 
