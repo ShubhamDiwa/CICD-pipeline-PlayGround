@@ -22,7 +22,7 @@ async function connect(panel,editor){
  panel.innerHTML='<b></b> · '+link('https://github.com/apps/'+encodeURIComponent(account.app)+'/installations/new','Give access only to your practice fork')+' <button id="disconnect">Sign out</button>'
  panel.querySelector('b').textContent='@'+account.login
  $('disconnect').onclick=async()=>{try{await request({action:'logout'});location.replace('/?signedout=1#real');location.reload()}catch{panel.append(' Sign-out failed. Try again.')}}
- if(!$('fork').value)$('fork').value=account.login+'/'+upstream.split('/')[1]
+ if(!$('fork').value)$('fork').value=account.login+'/'+(account.login.toLowerCase()==='shubhamdiwa'?'cicdplay-smoke-test':upstream.split('/')[1])
  $('fork').oninput()
 }
 function bindCommit(slug,id,editor){

@@ -103,7 +103,10 @@ module.exports=async(req,res)=>{
     if(!user)fail(401,'Sign in with GitHub first.')
     if(!['node','python','android'].includes(track)||typeof slug!=='string'||!/^[-\w]+\/[\w-][\w.-]{0,99}$/.test(slug)||slug.split('/')[0].toLowerCase()!==user.login.toLowerCase())fail(403,'Choose your own public practice fork.')
     const repo=await github(user.token,'/repos/'+slug)
-    if(repo.private||repo.owner.id!==user.userId||!repo.fork||repo.source?.full_name.toLowerCase()!=='shubhamdiwa/cicd-pipeline-playground'||repo.full_name.toLowerCase()!==slug.toLowerCase()||repo.default_branch!=='main')fail(403,'Only your public CICDPlay fork on main is supported.')
+    const practiceFork=repo.fork&&repo.source?.full_name.toLowerCase()==='shubhamdiwa/cicd-pipeline-playground'
+    // The upstream owner cannot fork their own repo. Pin the isolated QA copy by immutable IDs.
+    const ownerLab=repo.id===1520567564&&user.userId===133192309&&slug.toLowerCase()==='shubhamdiwa/cicdplay-smoke-test'
+    if(repo.private||repo.owner.id!==user.userId||!(practiceFork||ownerLab)||repo.full_name.toLowerCase()!==slug.toLowerCase()||repo.default_branch!=='main')fail(403,'Only your public CICDPlay fork on main is supported.')
     const base='/repos/'+repo.full_name
     const path=base+'/contents/.github/workflows/'+track+'.yml'
     if(action==='log'){
