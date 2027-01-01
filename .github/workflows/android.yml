@@ -24,7 +24,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "25"
-      - run: JAVA_HOME="$JAVA_HOME_17_X64" sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - run: JAVA_HOME="$JAVA_HOME_17_X64" "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
       - run: bash gradlew :app:testDebugUnitTest
       - run: bash gradlew :app:lintDebug
       - run: bash gradlew :app:assembleDebug
@@ -34,4 +34,3 @@ jobs:
           path: labs/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 3
-
