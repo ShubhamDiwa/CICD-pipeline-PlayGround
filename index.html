@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pipeline Lab · Android CI/CD</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap"><b class="brand"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#6546ed"/><path d="M10 10v14m0-6q14 0 14-8" fill="none" stroke="white" stroke-width="2.4"/><g fill="white"><circle cx="10" cy="10" r="3"/><circle cx="10" cy="24" r="3"/><circle cx="24" cy="10" r="3"/></g></svg>Pipeline Lab</b><nav><button class="active" onclick="window.scrollTo(0,0)">Workspace</button><button onclick="historyView()">Run history</button><button onclick="guide()">Field guide</button></nav><span class="sim">● &nbsp;Simulation mode</span></div></header>
+<main class="wrap">
+<section class="hero"><div class="art"></div><div class="intro"><div class="kicker">ANDROID &nbsp; / &nbsp; CI/CD PRACTICE</div><h1>Android delivery lab</h1><p>Write a workflow, debug failed jobs and ship a release.</p></div></section>
+<div class="bar"><select id="mission" aria-label="Choose exercise"><option>01　Build your first pipeline</option><option>02　Repair a broken workflow</option><option>03　Start from scratch</option></select><button onclick="brief()">View brief ↗</button><span id="progress"></span></div>
+<div class="grid">
+<section class="editor panel"><div class="row"><b><span class="purple">⟨/⟩</span> &nbsp;Workflow editor</b><button onclick="resetDraft()">↺ &nbsp;Reset</button></div>
+<div class="file"><strong>YML</strong> .github/workflows/<b>android.yml</b></div>
+<div class="code"><div id="nums"></div><pre id="paint"></pre><textarea spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" id="source" aria-label="Workflow YAML"></textarea></div>
+<div class="foot"><span id="save">Saved locally</span><button onclick="hint()">◇ &nbsp;Hint</button><button class="primary" id="run" onclick="execute()">▶ &nbsp;Run pipeline</button></div></section>
+<section class="panel pipeline"><div class="row"><b>Pipeline run</b><span id="badge">Idle</span></div><div id="steps"></div><div id="logs" aria-live="polite"></div></section>
+</div>
+<section class="panel release"><div class="row"><b>Release channels</b><button onclick="deploy()">Manage release →</button></div><div id="channels"></div></section>
+<footer>Local sandbox · Gradle, devices and store releases are simulated. Your YAML never executes on a server.</footer>
+</main><dialog><div class="row"><b id="title"></b><button onclick="modal.close()" aria-label="Close">✕</button></div><div id="body"></div></dialog>
+<script src="js-yaml.min.js"></script><script src="lab.js"></script></body></html>
