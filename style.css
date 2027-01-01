@@ -38,3 +38,7 @@ header{background:#151b23;color:white}nav,header button{color:#d5dce6}nav .activ
 .refs{background:white;color:#182538}.refs p{margin:5px 0}
 @media(max-width:980px){header .wrap{gap:10px}nav{gap:8px}.sim{display:none}.realEditor .foot{padding:0 10px;gap:5px}}
 @media(max-width:780px){.realGrid{display:flex;flex-direction:column}.instructions{display:contents}.instructions section,.realEditor{width:100%}.instructions section:nth-child(1){order:-2}.realEditor{order:-1;position:static}.realTop{display:block}.realTop p{margin-bottom:6px}#tracks{gap:6px}#tracks button{padding:10px 6px;font-size:12px;align-self:stretch}#tracks b{font-size:13px}#tracks small{font-size:11px;overflow-wrap:anywhere}nav button{font-size:12px;padding:8px 3px}nav{gap:6px}.realEditor .primary{padding:10px}#yaml{font-size:13px}}
+#account{padding:13px 18px;margin-bottom:18px;font-size:14px;color:#334160}
+#account button{float:right}#account span{margin-left:8px}
+#message{font:inherit;padding:10px;width:100%;margin-bottom:10px;border:1px solid #bcc7d6;border-radius:6px}
+#response{margin-top:9px}#result pre{max-height:420px;overflow:auto;background:#0d121b;color:#e1e8f5;font:12px/1.6 Consolas,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}

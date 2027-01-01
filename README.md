@@ -21,3 +21,13 @@ Only pushes touching the matching lab or workflow trigger a build automatically.
 ## Simulator and site maintenance
 
 Simulator mode works offline with local browser storage and modeled commands for five stacks. Opening index.html does not run GitHub jobs. Real builds use separate drafts. The website deploys from main through Vercel. After editing Actions YAML, run node bundle.cjs and commit workflows.js with the workflow to update the examples. The bundled js-yaml parser is distributed under the MIT license in LICENSE.
+
+## Optional GitHub App integration
+
+For the production site, register a public GitHub App with homepage https://cicdcplay.vercel.app and OAuth callback https://cicdcplay.vercel.app/api/github. Disable webhooks. Request repository Contents read/write, Workflows read/write, Actions read, and mandatory Metadata read. No organization or account permissions are needed. Enable expiring user tokens. Do not install on the production repository. Each learner should select only their dedicated public practice fork.
+
+Set PLAY_CLIENT_ID, PLAY_APP_SLUG and PLAY_CLIENT_SECRET in Vercel production, mark the secret sensitive, then redeploy. Never put secrets in static files, source control or the browser. Without those variables the manual workflow remains available. For a different deployment domain update the server origin and OAuth callback together.
+
+Sign in, grant the app access to the fork, load a workflow and review edits before committing. After a commit the UI checks its SHA for up to three minutes. Refresh manually for longer runs. Completed jobs have a log viewer showing the last 250 KB of logs up to 16 MB. Sessions expire within four hours. Sign out clears the local session. Remove access under GitHub Settings → Applications. Editor drafts remain local to the browser.
+
+Run node --test github.test.cjs to test the handler with mocked GitHub responses.

@@ -2,3 +2,4 @@ labs/
 .github/
 *.md
 bundle.cjs
+github.test.cjs
