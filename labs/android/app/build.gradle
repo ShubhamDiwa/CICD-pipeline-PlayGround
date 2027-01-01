@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' version '9.5.3' }
+android {
+    namespace 'practice.counter'
+    compileSdk = 37
+    defaultConfig {
+        minSdk = 26
+        targetSdk = 37
+        versionCode = 1
+        versionName = "1.0"
+    }
+}
+dependencies { testImplementation 'junit:junit:4.13.2' }

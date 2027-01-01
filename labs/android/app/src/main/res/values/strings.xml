@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Pocket Counter</string>
+    <string name="count">Tap to count\n%1$d</string>
+</resources>

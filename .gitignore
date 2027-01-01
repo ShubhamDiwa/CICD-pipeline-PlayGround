@@ -1,1 +1,8 @@
 .vercel
+
+**/__pycache__/
+**/*.egg-info/
+**/dist/
+**/build/
+**/.gradle/
+**/local.properties
