@@ -55,6 +55,7 @@ function renderReal(){
  $('blank').onclick=()=>replaceDraft('')
  $('restore').onclick=()=>replaceDraft(starters[track])
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(editor.value);$('notice').textContent='Copied · paste on GitHub'}catch{editor.select();$('notice').textContent='Press Ctrl/Cmd + C'}}
+ $('exampleRun').onclick=()=>refresh(upstream,track,++seq)
  $('fork').value=read('fork')||''
  $('fork').oninput=()=>{
   seq++
@@ -72,7 +73,7 @@ function renderReal(){
  $('fork').oninput()
 }
 async function refresh(slug,id,request){
- const result=$('result'),btn=$('refresh')
+ const result=$('result'),btn=slug===upstream?$('exampleRun'):$('refresh')
  btn.disabled=true;result.textContent='Reading public GitHub run…'
  const api='https://api.github.com/repos/'+slug+'/actions/'
  async function get(path){
